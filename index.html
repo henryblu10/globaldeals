@@ -4,127 +4,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalDeals Marketplace</title>
+<title>GlobalDeals - Shop Worldwide</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f6;color:#222}
-header{background:#006b55;color:white;padding:22px 16px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f6;color:#202a28}
+header{background:#087f68;color:white;padding:20px}
 header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
-nav{display:flex;justify-content:space-around;gap:15px;padding:15px;background:white;overflow-x:auto;white-space:nowrap}
-nav a{color:#00745c;text-decoration:none;font-weight:bold}
-.hero{padding:35px 20px;background:#00866b;color:white}
-.hero h2{font-size:30px}
-button{background:#00866b;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
-input,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
-section{padding:20px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:white;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:125px;object-fit:contain}
-.card h3{font-size:16px}
-.price{color:#00866b;font-weight:bold}
-.card a{display:block;text-align:center;background:#00866b;color:white;padding:10px;text-decoration:none;border-radius:6px}
-.panel{background:white;padding:20px;border-radius:12px;margin-bottom:15px}
-footer{background:#004b40;color:white;text-align:center;padding:30px}
-@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}}
+header p{margin:8px 0}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hero{background:#087f68;color:white;padding:30px 20px;border-radius:14px;margin:15px 0}
+.hero h2{font-size:27px}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button,.btn{background:#087f68;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#056653}
+.section{margin:35px 0}
+.section h2{font-size:24px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:15px;border-radius:13px;box-shadow:0 3px 12px #0000000d}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:9px}
+.card h3{margin:12px 0}
+.price{color:#087f68;font-size:21px;font-weight:bold}
+.tag{color:#666;font-size:14px}
+.panel{background:white;padding:22px;border-radius:14px;margin:18px 0}
+footer{background:#172b28;color:white;text-align:center;padding:25px}
+small{color:#666}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🌍 GlobalDeals</h1>
-<p>Your global shopping marketplace</p>
-</header>
-
+<p>Shop smarter. Discover deals worldwide.</p>
 <nav>
 <a href="#home">Home</a>
-<a href="#deals">Deals</a>
+<a href="#products">Products</a>
 <a href="#categories">Categories</a>
 <a href="#brands">Brands</a>
 <a href="#account">Account</a>
 </nav>
+</header>
 
-<div class="hero" id="home">
-<h2>Discover Amazing Deals</h2>
-<p>Shop products from Nigeria and around the world.</p>
-<button onclick="document.getElementById('deals').scrollIntoView()">Explore Deals</button>
-</div>
+<div class="container">
 
-<section id="deals">
+<section class="hero" id="home">
+<h2>Welcome to GlobalDeals!</h2>
+<p>Discover amazing products from Nigerian and international brands.</p>
+<input id="search" type="search" placeholder="Search for products..." oninput="showProducts()">
+<label for="region">Choose shopping region:</label>
+<select id="region" onchange="showProducts()">
+<option value="all">All countries</option>
+<option value="Nigeria">Nigeria</option>
+<option value="International">International</option>
+</select>
+</section>
+
+<section class="section" id="categories">
+<h2>🛍️ Shop Categories</h2>
+<select id="category" onchange="showProducts()">
+<option value="all">All categories</option>
+<option>Fashion</option>
+<option>Electronics</option>
+<option>Home and Living</option>
+<option>Beauty</option>
+<option>Accessories</option>
+</select>
+</section>
+
+<section class="section" id="products">
 <h2>🔥 Featured Deals</h2>
-<input id="search" placeholder="Search products..." oninput="searchProducts()">
-<div class="products" id="products"></div>
+<div class="products" id="productList"></div>
 </section>
 
-<section id="categories">
-<h2>Shop Categories</h2>
-<div class="panel">
-<p>👕 Fashion</p>
-<p>📱 Electronics</p>
-<p>🏠 Home and Living</p>
-<p>💄 Beauty</p>
-<p>⌚ Accessories</p>
-</div>
-</section>
-
-<section id="brands">
+<section class="section" id="brands">
 <h2>🏷️ For Brands and Sellers</h2>
 <div class="panel">
 <h3>Register Your Brand</h3>
-<form id="brandForm">
-<input id="brandName" placeholder="Brand name" required>
-<input id="brandWebsite" type="url" placeholder="Brand website URL" required>
-<input id="brandEmail" type="email" placeholder="Business email" required>
-<textarea id="brandAbout" placeholder="Tell us about your brand" required></textarea>
-<button type="submit">Submit Registration</button>
+<form onsubmit="register(event,'brand')">
+<input required placeholder="Brand name">
+<input required type="url" placeholder="Brand website URL">
+<input required type="email" placeholder="Business email">
+<input required type="tel" placeholder="Phone number">
+<textarea required placeholder="Tell us about your brand"></textarea>
+<button type="submit">Submit Brand Registration</button>
 </form>
-<p id="brandMessage"></p>
 </div>
 </section>
 
-<section id="account">
+<section class="section" id="account">
 <h2>👤 Customer Account</h2>
 <div class="panel">
-<p>Welcome to GlobalDeals!</p>
-<p>Customer registration and secure login will be connected in the next development stage.</p>
+<h3>Create Your Account</h3>
+<form onsubmit="register(event,'customer')">
+<input required placeholder="Full name">
+<input required type="email" placeholder="Email address">
+<input required type="tel" placeholder="Phone number">
+<input required type="password" minlength="6" placeholder="Create password">
+<button type="submit">Create Account</button>
+</form>
 </div>
 </section>
+
+<section class="section">
+<h2>🤝 About GlobalDeals</h2>
+<div class="panel">
+<p>GlobalDeals connects shoppers with products and deals from Nigerian and international brands.</p>
+<p>Our marketplace helps customers discover products while brands and affiliate partners can promote their offers.</p>
+</div>
+</section>
+
+</div>
 
 <footer>
 <h2>🌍 GlobalDeals</h2>
-<p>Shop smart. Discover more.</p>
-<p>© 2026 GlobalDeals</p>
+<p>Shop smarter, wherever you are.</p>
+<p>© 2026 GlobalDeals. All rights reserved.</p>
 </footer>
 
 <script>
-const items=[
-{name:"Smartphone",price:"₦150,000",category:"Electronics",image:"https://placehold.co/300x200?text=Smartphone",link:"#"},
-{name:"Fashion Shoes",price:"₦35,000",category:"Fashion",image:"https://placehold.co/300x200?text=Shoes",link:"#"},
-{name:"Smart Watch",price:"₦25,000",category:"Electronics",image:"https://placehold.co/300x200?text=Watch",link:"#"},
-{name:"Travel Bag",price:"₦18,000",category:"Fashion",image:"https://placehold.co/300x200?text=Bag",link:"#"}
+const products=[
+{name:"Smart Watch",price:"₦25,000",category:"Electronics",country:"Nigeria",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",link:""},
+{name:"Travel Bag",price:"₦18,000",category:"Fashion",country:"Nigeria",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",link:""},
+{name:"Wireless Headphones",price:"$35",category:"Electronics",country:"International",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",link:""},
+{name:"Fashion Sneakers",price:"$45",category:"Fashion",country:"International",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",link:""},
+{name:"Beauty Products",price:"₦12,000",category:"Beauty",country:"Nigeria",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500",link:""},
+{name:"Home Accessories",price:"$20",category:"Home and Living",country:"International",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=500",link:""}
 ];
 
-function displayProducts(list){
-document.getElementById("products").innerHTML=list.map(p=>`
+function showProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const region=document.getElementById("region").value;
+const category=document.getElementById("category").value;
+const list=document.getElementById("productList");
+const filtered=products.filter(p=>
+p.name.toLowerCase().includes(search)&&
+(region==="all"||p.country===region)&&
+(category==="all"||p.category===category)
+);
+list.innerHTML="";
+filtered.forEach(p=>{
+list.innerHTML+=`
 <div class="card">
 <img src="${p.image}" alt="${p.name}">
 <h3>${p.name}</h3>
 <p class="price">${p.price}</p>
-<p>${p.category}</p>
-<a href="${p.link}">View Deal</a>
-</div>`).join("");
-}
-function searchProducts(){
-const q=document.getElementById("search").value.toLowerCase();
-displayProducts(items.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
-}
-displayProducts(items);
-
-document.getElementById("brandForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("brandMessage").textContent="Thank you! Your brand registration demo has been received.";
-this.reset();
+<p class="tag">${p.category} · ${p.country}</p>
+<button onclick="viewDeal('${p.name}')">View Deal</button>
+</div>`;
 });
+if(filtered.length===0)list.innerHTML="<p>No products found.</p>";
+}
+
+function viewDeal(name){
+alert("This is a demo product. The real affiliate link for "+name+" will be added when the product is registered.");
+}
+
+function register(event,type){
+event.preventDefault();
+alert(type==="brand"?
+"Thank you! Brand registration demo submitted.":
+"Thank you! Customer registration demo submitted.");
+event.target.reset();
+}
+
+showProducts();
 </script>
 </body>
 </html>
