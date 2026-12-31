@@ -184,6 +184,13 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+function register(event,type){
+event.preventDefault();
+alert(type==="brand"?
+"Thank you! Brand registration demo submitted.":
+"Thank you! Customer registration demo submitted.");
+event.target.reset();
+}
 </script>
 
 </body>
